@@ -1,0 +1,664 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Global Weather Dashboard</title>
+    <link rel="stylesheet" href="css/styles.css" />
+    <!-- Leaflet CSS: inside the <head> -->
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+    <script
+      src="https://kit.fontawesome.com/589388ab83.js"
+      crossorigin="anonymous"
+    ></script>
+  </head>
+
+  <body>
+    <main id="dashboard" class="dashboard-container">
+      <h1 class="visually-hidden">Global Weather Dashboard</h1>
+      <p
+        id="weather-update-status"
+        class="visually-hidden"
+        role="status"
+        aria-atomic="true"
+      ></p>
+      <nav class="sidebar">
+        <div class="sidepart">
+          <div class="profile">
+            <img src="images/profile.jpg" alt="" />
+          </div>
+          <ul>
+            <li>
+              <a href="#dashboard" aria-label="Dashboard" aria-current="page"
+                ><i class="fa-solid fa-house" aria-hidden="true"></i
+              ></a>
+            </li>
+            <li>
+              <a href="#" aria-label="Locations"
+                ><i class="fa-solid fa-location-dot" aria-hidden="true"></i
+              ></a>
+            </li>
+            <li>
+              <a href="#weather-map-section" aria-label="Weather Map"
+                ><i class="fa-solid fa-map" aria-hidden="true"></i
+              ></a>
+            </li>
+            <li>
+              <a href="#forecast" aria-label="Forecast"
+                ><i class="fa-solid fa-calendar-days" aria-hidden="true"></i
+              ></a>
+            </li>
+            <li>
+              <a href="#" aria-label="Settings"
+                ><i class="fa-solid fa-gear" aria-hidden="true"></i
+              ></a>
+            </li>
+          </ul>
+        </div>
+        <div class="refresh">
+          <a href="#" aria-label="Refresh weather">
+            <i class="fa-solid fa-rotate" aria-hidden="true"></i>
+          </a>
+        </div>
+      </nav>
+
+      <div class="dashboard-content">
+        <section class="left-panel">
+          <article class="weather-info glass-card">
+            <div class="weather-hero-top">
+              <div class="location">
+                <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                <div>
+                  <h2 id="city-name">New York</h2>
+                  <p data-weather-field="country">United States</p>
+                </div>
+              </div>
+
+              <div class="weather-date">
+                <p>
+                  <time datetime="2026-12-07" data-weather-field="date"
+                    >Monday, December 7</time
+                  >
+                </p>
+                <span
+                  >Local time ·
+                  <time datetime="10:30" data-weather-field="local-time"
+                    >10:30 AM</time
+                  ></span
+                >
+              </div>
+            </div>
+
+            <div class="weather-hero-main">
+              <div class="weather-reading">
+                <p id="weather-condition" class="weather-condition">
+                  Partly Cloudy
+                </p>
+                <p id="temperature" class="weather-temperature">
+                  25<span>°C</span>
+                </p>
+                <p id="feels-like" class="weather-feels">Feels like 27°C</p>
+              </div>
+
+              <div id="weather-icon" class="weather-visual" aria-hidden="true">
+                <i
+                  class="fa-solid fa-sun partly-cloudy-sun"
+                  aria-hidden="true"
+                ></i>
+                <i
+                  class="fa-solid fa-cloud partly-cloudy-cloud"
+                  aria-hidden="true"
+                ></i>
+              </div>
+            </div>
+
+            <div class="weather-details">
+              <div class="weather-detail">
+                <i class="fa-solid fa-droplet" aria-hidden="true"></i>
+                <div>
+                  <span>Humidity</span>
+                  <strong id="humidity">60%</strong>
+                </div>
+              </div>
+
+              <div class="weather-detail">
+                <i class="fa-solid fa-wind" aria-hidden="true"></i>
+                <div>
+                  <span>Wind</span>
+                  <strong id="wind-speed">10 km/h</strong>
+                </div>
+              </div>
+
+              <div class="weather-detail">
+                <i class="fa-solid fa-eye" aria-hidden="true"></i>
+                <div>
+                  <span>Visibility</span>
+                  <strong data-weather-field="visibility">10 km</strong>
+                </div>
+              </div>
+            </div>
+          </article>
+          <article id="forecast" class="forecast-info glass-card">
+            <h2>7-Day Forecast</h2>
+            <ul class="forecast-list">
+              <li class="forecast-day">
+                <div class="forecast-day-date">
+                  <h3 data-forecast-field="day">Monday</h3>
+                  <time datetime="2026-12-07" data-forecast-field="date"
+                    >Dec 7</time
+                  >
+                </div>
+                <span
+                  class="forecast-icon forecast-icon--partly-cloudy"
+                  data-forecast-field="icon"
+                  role="img"
+                  aria-label="Partly cloudy"
+                >
+                  <i
+                    class="fa-solid fa-sun partly-cloudy-sun"
+                    aria-hidden="true"
+                  ></i>
+                  <i
+                    class="fa-solid fa-cloud partly-cloudy-cloud"
+                    aria-hidden="true"
+                  ></i>
+                </span>
+                <p class="forecast-condition" data-forecast-field="condition">
+                  Partly cloudy
+                </p>
+                <div class="forecast-temperatures">
+                  <span class="forecast-high"
+                    ><span>High</span>
+                    <strong data-forecast-field="high">25°C</strong></span
+                  >
+                  <span class="forecast-low"
+                    ><span>Low</span>
+                    <strong data-forecast-field="low">18°C</strong></span
+                  >
+                </div>
+              </li>
+              <li class="forecast-day">
+                <div class="forecast-day-date">
+                  <h3 data-forecast-field="day">Tuesday</h3>
+                  <time datetime="2026-12-08" data-forecast-field="date"
+                    >Dec 8</time
+                  >
+                </div>
+                <i
+                  class="forecast-icon fa-solid fa-sun"
+                  data-forecast-field="icon"
+                  aria-hidden="true"
+                ></i>
+                <p class="forecast-condition" data-forecast-field="condition">
+                  Sunny
+                </p>
+                <div class="forecast-temperatures">
+                  <span class="forecast-high"
+                    ><span>High</span>
+                    <strong data-forecast-field="high">28°C</strong></span
+                  >
+                  <span class="forecast-low"
+                    ><span>Low</span>
+                    <strong data-forecast-field="low">19°C</strong></span
+                  >
+                </div>
+              </li>
+              <li class="forecast-day">
+                <div class="forecast-day-date">
+                  <h3 data-forecast-field="day">Wednesday</h3>
+                  <time datetime="2026-12-09" data-forecast-field="date"
+                    >Dec 9</time
+                  >
+                </div>
+                <i
+                  class="forecast-icon fa-solid fa-cloud"
+                  data-forecast-field="icon"
+                  aria-hidden="true"
+                ></i>
+                <p class="forecast-condition" data-forecast-field="condition">
+                  Cloudy
+                </p>
+                <div class="forecast-temperatures">
+                  <span class="forecast-high"
+                    ><span>High</span>
+                    <strong data-forecast-field="high">23°C</strong></span
+                  >
+                  <span class="forecast-low"
+                    ><span>Low</span>
+                    <strong data-forecast-field="low">17°C</strong></span
+                  >
+                </div>
+              </li>
+              <li class="forecast-day">
+                <div class="forecast-day-date">
+                  <h3 data-forecast-field="day">Thursday</h3>
+                  <time datetime="2026-12-10" data-forecast-field="date"
+                    >Dec 10</time
+                  >
+                </div>
+                <i
+                  class="forecast-icon fa-solid fa-cloud-rain"
+                  data-forecast-field="icon"
+                  aria-hidden="true"
+                ></i>
+                <p class="forecast-condition" data-forecast-field="condition">
+                  Light rain
+                </p>
+                <div class="forecast-temperatures">
+                  <span class="forecast-high"
+                    ><span>High</span>
+                    <strong data-forecast-field="high">20°C</strong></span
+                  >
+                  <span class="forecast-low"
+                    ><span>Low</span>
+                    <strong data-forecast-field="low">16°C</strong></span
+                  >
+                </div>
+              </li>
+
+              <li class="forecast-day">
+                <div class="forecast-day-date">
+                  <h3 data-forecast-field="day">Friday</h3>
+                  <time datetime="2026-12-11" data-forecast-field="date"
+                    >Dec 11</time
+                  >
+                </div>
+                <i
+                  class="forecast-icon fa-solid fa-sun"
+                  data-forecast-field="icon"
+                  aria-hidden="true"
+                ></i>
+                <p class="forecast-condition" data-forecast-field="condition">
+                  Mostly sunny
+                </p>
+                <div class="forecast-temperatures">
+                  <span class="forecast-high"
+                    ><span>High</span>
+                    <strong data-forecast-field="high">26°C</strong></span
+                  >
+                  <span class="forecast-low"
+                    ><span>Low</span>
+                    <strong data-forecast-field="low">18°C</strong></span
+                  >
+                </div>
+              </li>
+              <li class="forecast-day">
+                <div class="forecast-day-date">
+                  <h3 data-forecast-field="day">Saturday</h3>
+                  <time datetime="2026-12-12" data-forecast-field="date"
+                    >Dec 12</time
+                  >
+                </div>
+                <span
+                  class="forecast-icon forecast-icon--partly-cloudy"
+                  data-forecast-field="icon"
+                  role="img"
+                  aria-label="Partly cloudy"
+                >
+                  <i
+                    class="fa-solid fa-sun partly-cloudy-sun"
+                    aria-hidden="true"
+                  ></i>
+                  <i
+                    class="fa-solid fa-cloud partly-cloudy-cloud"
+                    aria-hidden="true"
+                  ></i>
+                </span>
+                <p class="forecast-condition" data-forecast-field="condition">
+                  Partly cloudy
+                </p>
+                <div class="forecast-temperatures">
+                  <span class="forecast-high"
+                    ><span>High</span>
+                    <strong data-forecast-field="high">24°C</strong></span
+                  >
+                  <span class="forecast-low"
+                    ><span>Low</span>
+                    <strong data-forecast-field="low">17°C</strong></span
+                  >
+                </div>
+              </li>
+              <li class="forecast-day">
+                <div class="forecast-day-date">
+                  <h3 data-forecast-field="day">Sunday</h3>
+                  <time datetime="2026-12-13" data-forecast-field="date"
+                    >Dec 13</time
+                  >
+                </div>
+                <i
+                  class="forecast-icon fa-solid fa-sun"
+                  data-forecast-field="icon"
+                  aria-hidden="true"
+                ></i>
+                <p class="forecast-condition" data-forecast-field="condition">
+                  Clear
+                </p>
+                <div class="forecast-temperatures">
+                  <span class="forecast-high"
+                    ><span>High</span>
+                    <strong data-forecast-field="high">27°C</strong></span
+                  >
+                  <span class="forecast-low"
+                    ><span>Low</span>
+                    <strong data-forecast-field="low">18°C</strong></span
+                  >
+                </div>
+              </li>
+            </ul>
+          </article>
+        </section>
+        <section class="right-panel">
+          <div class="actions">
+            <form id="search-form" class="search-form">
+              <div class="search-controls">
+                <input
+                  id="city-search"
+                  type="search"
+                  placeholder="Search location..."
+                  aria-label="Search for a location"
+                />
+                <button id="search-button" type="submit">Search</button>
+              </div>
+              <div
+                id="location-results"
+                class="location-results"
+                aria-live="polite"
+                hidden
+              ></div>
+              <p
+                id="loading-indicator"
+                class="loading-indicator"
+                role="status"
+                hidden
+              ></p>
+              <p
+                id="error-message"
+                class="error-message"
+                role="alert"
+                hidden
+              ></p>
+            </form>
+            <button type="button">Download App</button>
+          </div>
+          <section class="highlights" aria-labelledby="highlights-heading">
+            <h2 id="highlights-heading" class="visually-hidden">
+              Weather Highlights
+            </h2>
+            <article class="highlight-card glass-card">
+              <i class="highlight-icon fa-solid fa-sun" aria-hidden="true"></i>
+              <div class="highlight-info">
+                <h3>Daily Maximum UV Index</h3>
+                <p class="highlight-value" data-highlight="uv-index">4</p>
+                <p
+                  class="highlight-description"
+                  data-highlight-description="uv-index"
+                >
+                  Moderate UV exposure
+                </p>
+              </div>
+            </article>
+            <article class="highlight-card glass-card">
+              <i class="highlight-icon fa-solid fa-wind" aria-hidden="true"></i>
+              <div class="highlight-info">
+                <h3>Wind Status</h3>
+                <p class="highlight-value" data-highlight="wind">10 km/h</p>
+                <p
+                  class="highlight-description"
+                  data-highlight-description="wind"
+                >
+                  Northwest wind
+                </p>
+              </div>
+            </article>
+            <article class="highlight-card glass-card">
+              <i
+                class="highlight-icon fa-solid fa-droplet"
+                aria-hidden="true"
+              ></i>
+              <div class="highlight-info">
+                <h3>Humidity</h3>
+                <p class="highlight-value" data-highlight="humidity">60%</p>
+                <p
+                  class="highlight-description"
+                  data-highlight-description="humidity"
+                >
+                  Comfortable humidity
+                </p>
+              </div>
+            </article>
+            <article class="highlight-card glass-card">
+              <i
+                class="highlight-icon fa-solid fa-gauge-high"
+                aria-hidden="true"
+              ></i>
+              <div class="highlight-info">
+                <h3>Atmospheric Pressure</h3>
+                <p id="pressure" class="highlight-value">1013 hPa</p>
+                <p
+                  class="highlight-description"
+                  data-highlight-description="pressure"
+                >
+                  Pressure data unavailable
+                </p>
+              </div>
+            </article>
+            <article class="highlight-card glass-card">
+              <i class="highlight-icon fa-solid fa-sun" aria-hidden="true"></i>
+              <div class="highlight-info">
+                <h3>Sunrise &amp; Sunset</h3>
+                <div class="highlight-value">
+                  <span
+                    ><time datetime="07:08" data-highlight="sunrise"
+                      >7:08 AM</time
+                    >
+                    Sunrise</span
+                  >
+                  <span
+                    ><time datetime="16:28" data-highlight="sunset"
+                      >4:28 PM</time
+                    >
+                    Sunset</span
+                  >
+                </div>
+                <p
+                  class="highlight-description"
+                  data-highlight-description="daylight"
+                >
+                  9 hours 20 minutes of daylight
+                </p>
+              </div>
+            </article>
+            <article class="highlight-card glass-card">
+              <i class="highlight-icon fa-solid fa-eye" aria-hidden="true"></i>
+              <div class="highlight-info">
+                <h3>Visibility</h3>
+                <p class="highlight-value" data-highlight="visibility">10 km</p>
+                <p
+                  class="highlight-description"
+                  data-highlight-description="visibility"
+                >
+                  Clear conditions
+                </p>
+              </div>
+            </article>
+          </section>
+          <article id="weather-map-section" class="map glass-card">
+            <header class="map-header">
+              <div class="map-heading">
+                <h2>Weather Map</h2>
+                <p class="map-location">
+                  <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                  <span data-weather-field="map-location"
+                    >New York, United States</span
+                  >
+                </p>
+              </div>
+            </header>
+
+            <div class="map-controls" role="group" aria-label="Map layers">
+              <button
+                id="base-map-button"
+                class="map-layer-button is-active"
+                type="button"
+                aria-label="Show base map"
+                aria-pressed="true"
+              >
+                <i class="fa-solid fa-map" aria-hidden="true"></i>
+                <span>Base map</span>
+              </button>
+              <button
+                id="weather-radar-button"
+                class="map-layer-button"
+                type="button"
+                aria-label="Show weather radar"
+                aria-pressed="false"
+              >
+                <i class="fa-solid fa-cloud-rain" aria-hidden="true"></i>
+                <span>Weather radar</span>
+              </button>
+            </div>
+            <div
+              id="radar-playback-controls"
+              class="radar-playback"
+              role="group"
+              aria-label="Historical radar playback"
+              hidden
+            >
+              <div class="radar-playback-buttons">
+                <button
+                  id="radar-previous-frame"
+                  class="radar-playback-button"
+                  type="button"
+                  aria-label="Previous frame"
+                  title="Previous frame"
+                  disabled
+                >
+                  <i class="fa-solid fa-backward-step" aria-hidden="true"></i>
+                </button>
+                <button
+                  id="radar-play"
+                  class="radar-playback-button"
+                  type="button"
+                  aria-label="Play"
+                  title="Play"
+                  disabled
+                >
+                  <i class="fa-solid fa-play" aria-hidden="true"></i>
+                  <span>Play</span>
+                </button>
+                <button
+                  id="radar-pause"
+                  class="radar-playback-button"
+                  type="button"
+                  aria-label="Pause"
+                  title="Pause"
+                  disabled
+                >
+                  <i class="fa-solid fa-pause" aria-hidden="true"></i>
+                  <span>Pause</span>
+                </button>
+                <button
+                  id="radar-next-frame"
+                  class="radar-playback-button"
+                  type="button"
+                  aria-label="Next frame"
+                  title="Next frame"
+                  disabled
+                >
+                  <i class="fa-solid fa-forward-step" aria-hidden="true"></i>
+                </button>
+              </div>
+              <label class="radar-timeline">
+                <span id="radar-frame-timestamp" class="radar-frame-timestamp"
+                  >Radar timeline unavailable</span
+                >
+                <input
+                  id="radar-timeline"
+                  type="range"
+                  min="0"
+                  max="0"
+                  step="1"
+                  value="0"
+                  aria-label="Radar frame timeline"
+                  disabled
+                />
+              </label>
+            </div>
+            <p
+              id="map-status"
+              class="map-status"
+              role="status"
+              aria-live="polite"
+              hidden
+            ></p>
+
+            <div class="map-visual">
+              <div
+                id="weather-map"
+                class="weather-map"
+                role="region"
+                aria-label="Interactive weather map"
+              ></div>
+
+              <aside
+                class="weather-legend"
+                aria-label="Precipitation intensity legend"
+              >
+                <h3>Precipitation intensity</h3>
+                <ul>
+                  <li>
+                    <span
+                      class="legend-swatch legend-swatch--light"
+                      aria-hidden="true"
+                    ></span>
+                    <span>Light rain</span>
+                  </li>
+                  <li>
+                    <span
+                      class="legend-swatch legend-swatch--moderate"
+                      aria-hidden="true"
+                    ></span>
+                    <span>Moderate rain</span>
+                  </li>
+                  <li>
+                    <span
+                      class="legend-swatch legend-swatch--heavy"
+                      aria-hidden="true"
+                    ></span>
+                    <span>Heavy rain</span>
+                  </li>
+                </ul>
+              </aside>
+            </div>
+
+            <footer class="map-attribution">
+              <small>
+                Map data ©
+                <a href="https://www.openstreetmap.org/copyright"
+                  >OpenStreetMap contributors</a
+                >
+                · Radar data ©
+                <a href="https://www.rainviewer.com/">RainViewer</a>. Coverage
+                varies by location; tiles may be transparent where radar data is
+                unavailable.
+              </small>
+            </footer>
+          </article>
+        </section>
+      </div>
+    </main>
+    <!-- Load Leaflet before your application module -->
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+    ></script>
+
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>

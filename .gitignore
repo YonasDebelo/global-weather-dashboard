@@ -1,0 +1,54 @@
+# Operating system files
+.DS_Store
+.AppleDouble
+._*
+Thumbs.db
+Thumbs.db:*
+Desktop.ini
+$RECYCLE.BIN/
+
+# Editor and IDE workspace files
+.vscode/
+.idea/
+*.code-workspace
+*.sublime-workspace
+*.swp
+*.swo
+*~
+
+# Logs and temporary files
+*.log
+logs/
+*.tmp
+*.temp
+*.bak
+*.orig
+
+# Local environment, secrets, and machine-specific configuration
+.env
+.env.*
+!.env.example
+*.local
+*.local.*
+.secrets/
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Dependencies and generated output
+node_modules/
+dist/
+build/
+out/
+coverage/
+
+# Generated caches
+.cache/
+.parcel-cache/
+.vite/
+.eslintcache
+.sass-cache/
+__pycache__/
+*.py[cod]
+*.tsbuildinfo
